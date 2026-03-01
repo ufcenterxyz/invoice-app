@@ -32,5 +32,5 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     signIn: "/",
   },
   trustHost: true,
-  debug: true,
+  debug: process.env.NODE_ENV === 'development',
 });

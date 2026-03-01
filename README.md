@@ -1,190 +1,195 @@
-# Invoice Generator
+# Invoice App
+
+[中文](./README.zh.md)
+
+> 🤖 This project was built entirely through AI-assisted conversations using [Verdent](https://www.verdent.ai/). 100% of the code was generated via dialogue with Verdent AI.
 
 A professional invoice generation and management system built with Next.js 15, HeroUI, Prisma, and MySQL.
 
-## Features
+![MIT License](https://img.shields.io/badge/license-MIT-green.svg)
 
-- **Multi-Company Management**: Manage multiple companies with full CRUD operations
-- **Company Profile Management**: Store company information, bank details, logo, and company stamp for each company
-- **Customer Management**: Full CRUD operations for customer data
-- **Invoice Creation**: Create and edit invoices with company and customer selection, plus dynamic line items
-- **PDF Export**: Export invoices to PDF with optional company stamp/signature
-- **Invoice Status Tracking**: Track invoice status (draft, finalized, paid, cancelled)
-- **Modern UI**: Beautiful, responsive interface built with HeroUI and Tailwind CSS
+## ✨ Features
 
-## Tech Stack
+- **Multi-Company Management** — Create and manage multiple companies with logos, stamps, and bank details
+- **Customer Management** — Full CRUD operations for customer records
+- **Invoice Creation** — Create invoices with company/customer selection and dynamic line items
+- **PDF Export** — Export professional invoices to PDF with optional company stamp/signature
+- **Invoice Status Tracking** — Track invoice lifecycle: Draft → Finalized → Paid / Cancelled
+- **Multi-Currency Support** — Create invoices in different currencies
+- **Google OAuth** — Secure authentication via Google account
+- **Responsive UI** — Beautiful, modern interface built with HeroUI and Tailwind CSS
 
-- **Frontend**: Next.js 15 (App Router), React, TypeScript
-- **UI Framework**: HeroUI v2, Tailwind CSS
-- **Database**: MySQL 8 (via Docker)
-- **ORM**: Prisma
-- **PDF Generation**: jsPDF, html2canvas
+## 🛠 Tech Stack
 
-## Getting Started
+| Layer | Technology |
+|-------|-----------|
+| **Frontend** | Next.js 15 (App Router), React 18, TypeScript |
+| **UI** | HeroUI v2, Tailwind CSS |
+| **Auth** | NextAuth.js v5 (Auth.js), Google OAuth |
+| **Database** | MySQL 8 (via Docker) |
+| **ORM** | Prisma |
+| **PDF** | jsPDF, html2canvas |
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ 
-- Docker (for MySQL database)
-- npm or yarn
+- [Node.js](https://nodejs.org/) 18+
+- [Docker](https://www.docker.com/) & Docker Compose
+- [Yarn](https://yarnpkg.com/) package manager
+- A [Google OAuth](https://console.cloud.google.com/) application (Client ID & Secret)
 
 ### Installation
 
-1. **Install dependencies:**
+1. **Clone the repository**
+
    ```bash
-   npm install
+   git clone https://github.com/ufcenterxyz/invoice-app.git
+   cd invoice-app
    ```
 
-2. **Start MySQL database:**
+2. **Install dependencies**
+
+   ```bash
+   yarn install
+   ```
+
+3. **Configure environment variables**
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Edit `.env` and fill in your actual values. See [Environment Variables](#-environment-variables) for details.
+
+4. **Start the MySQL database**
+
    ```bash
    docker-compose up -d
    ```
 
-3. **Run database migrations:**
+5. **Run database migrations**
+
    ```bash
    npx prisma migrate dev
    ```
 
-4. **Start the development server:**
+6. **Start the development server**
+
    ```bash
-   npm run dev
+   yarn dev
    ```
 
-5. **Open your browser:**
-   Navigate to [http://localhost:3000](http://localhost:3000)
+7. **Open your browser** at [http://localhost:3000](http://localhost:3000)
 
-## Usage Guide
+## ⚙️ Environment Variables
 
-### 1. Set Up Companies
+Copy `.env.example` to `.env` and configure the following variables:
 
-First, go to the **Companies** page (formerly Profile) to:
-- Add one or more companies
-- For each company: add name, address, contact details
-- Enter bank account details
-- Upload company logo
-- Upload company stamp/seal (for signatures)
-- You can manage multiple companies and choose which one to use per invoice
+| Variable | Description |
+|----------|-------------|
+| `MYSQL_ROOT_PASSWORD` | MySQL root password for Docker |
+| `MYSQL_DATABASE` | Database name (default: `invoice_db`) |
+| `MYSQL_USER` | Database user (default: `invoice_user`) |
+| `MYSQL_PASSWORD` | Database user password |
+| `MYSQL_PORT` | Host port for MySQL (default: `3307`) |
+| `DATABASE_URL` | Prisma database connection string |
+| `AUTH_SECRET` | NextAuth.js secret key (generate with `openssl rand -base64 32`) |
+| `AUTH_URL` | Application URL (default: `http://localhost:3000`) |
+| `GOOGLE_CLIENT_ID` | Google OAuth Client ID |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth Client Secret |
 
-### 2. Add Customers
+## 📡 API Reference
 
-Navigate to the **Customers** page to:
-- Add new customers with their company information
-- Edit or delete existing customers
-- View all your customer records
+### Company
 
-### 3. Create Invoices
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/api/company` | List all companies |
+| `POST` | `/api/company` | Create a new company |
+| `GET` | `/api/company/[id]` | Get company by ID |
+| `PUT` | `/api/company/[id]` | Update company |
+| `DELETE` | `/api/company/[id]` | Delete company |
 
-Go to the **Invoices** page to:
-- Create new invoices
-- **Select a company** (new: choose which company this invoice is from)
-- Select a customer
-- Set invoice and due dates
-- Add multiple line items with descriptions, quantities, and amounts
-- Toggle whether to include company stamp
-- Set invoice status (draft, finalized, paid, cancelled)
+### Customers
 
-### 4. Preview and Export
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/api/customers` | List all customers |
+| `POST` | `/api/customers` | Create a new customer |
+| `GET` | `/api/customers/[id]` | Get customer by ID |
+| `PUT` | `/api/customers/[id]` | Update customer |
+| `DELETE` | `/api/customers/[id]` | Delete customer |
 
-- Click "Preview" on any invoice to see how it will look
-- Export to PDF with the "Export to PDF" button
-- The PDF will include your company stamp if enabled
+### Invoices
 
-## Database Schema
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/api/invoices` | List all invoices |
+| `POST` | `/api/invoices` | Create a new invoice |
+| `GET` | `/api/invoices/[id]` | Get invoice by ID |
+| `PUT` | `/api/invoices/[id]` | Update invoice |
+| `DELETE` | `/api/invoices/[id]` | Delete invoice |
+
+### Upload
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/api/upload` | Upload file (logo/stamp) |
+
+## 🗄 Database Schema
 
 The application uses the following main tables:
 
-- **Company**: Stores company information and bank details (multiple companies supported)
-- **Customer**: Customer information
-- **Invoice**: Invoice headers with dates, totals, status, and company/customer references
-- **InvoiceItem**: Individual line items for each invoice
+- **Company** — Company info, bank details, logo, and stamp
+- **Customer** — Customer contact and address info
+- **Invoice** — Invoice header with dates, totals, status, currency
+- **InvoiceItem** — Individual line items per invoice
 
 **Relationships:**
-- Company → Invoices (One-to-Many)
-- Customer → Invoices (One-to-Many)
-- Invoice → InvoiceItems (One-to-Many)
-
-## Environment Variables
-
-The application uses the following environment variable:
 
 ```
-DATABASE_URL="mysql://root:rootpassword@localhost:3307/invoice_db"
+Company (1) ──→ (N) Invoice
+Customer (1) ──→ (N) Invoice
+Invoice (1) ──→ (N) InvoiceItem
+User (1) ──→ (N) Company, Customer, Invoice
 ```
 
-This is configured in `.env` and `.env.local` files.
+## 🐳 Docker
 
-## Docker Configuration
+Start the database:
 
-The MySQL database runs in a Docker container. Configuration:
+```bash
+docker-compose up -d
+```
 
-- **Port**: 3307 (mapped from container's 3306)
-- **Database**: invoice_db
-- **User**: root
-- **Password**: rootpassword
+Stop the database:
 
-To stop the database:
 ```bash
 docker-compose down
 ```
 
-To reset the database:
+Reset the database (⚠️ destroys all data):
+
 ```bash
 docker-compose down -v
 npx prisma migrate reset
 ```
 
-## API Routes
+View database with Prisma Studio:
 
-The application provides the following API endpoints:
-
-### Company
-- `GET /api/company` - Get company profile
-- `POST /api/company` - Create/update company profile
-
-### Customers
-- `GET /api/customers` - List all customers
-- `POST /api/customers` - Create new customer
-- `GET /api/customers/[id]` - Get single customer
-- `PUT /api/customers/[id]` - Update customer
-- `DELETE /api/customers/[id]` - Delete customer
-
-### Invoices
-- `GET /api/invoices` - List all invoices
-- `POST /api/invoices` - Create new invoice
-- `GET /api/invoices/[id]` - Get single invoice
-- `PUT /api/invoices/[id]` - Update invoice
-- `DELETE /api/invoices/[id]` - Delete invoice
-
-## Development
-
-### Database Management
-
-View the database in Prisma Studio:
 ```bash
 npx prisma studio
 ```
 
-Generate Prisma Client after schema changes:
-```bash
-npx prisma generate
-```
+## 🤝 Contributing
 
-Create a new migration:
-```bash
-npx prisma migrate dev --name migration_name
-```
+Contributions are welcome! Please see [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
 
-## Build for Production
+## 📄 License
 
-```bash
-npm run build
-npm start
-```
+[MIT](./LICENSE) © 2026 ufcenterxyz
 
-## License
+---
 
-MIT
-
-## Support
-
-For issues or questions, please open an issue on the GitHub repository.
+Built with ❤️ and [Verdent AI](https://www.verdent.ai/)
